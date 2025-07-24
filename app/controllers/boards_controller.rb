@@ -3,6 +3,10 @@ class BoardsController < ApplicationController
   def new
     @board = Board.new
   end
+
+  def show
+    authorize board
+  end
   def edit 
     authorize board
   end

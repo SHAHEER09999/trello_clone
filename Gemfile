@@ -1,3 +1,4 @@
+
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
@@ -17,7 +18,6 @@ gem "stimulus-rails"
 # Bundle and process CSS [https://github.com/rails/cssbundling-rails]
 gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
-gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -48,7 +48,7 @@ group :development, :test do
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
-  gem 'rspec-rails', '~> 7.0.0'
+  gem "rspec-rails", "~> 7.0.0"
   gem "factory_bot_rails"
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
@@ -63,8 +63,9 @@ group :test do
   gem "shoulda-matchers", "~> 6.0"
 end
 
-
+gem "faker"
 gem "tailwindcss-rails", "~> 3.0"
 gem "devise"
-
+gem "jsonapi-serializer"
 gem "pundit", "~> 2.4"
+gem "pry", "~> 0.15.0"
