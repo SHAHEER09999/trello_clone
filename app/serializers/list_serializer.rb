@@ -1,8 +1,7 @@
 class ListSerializer
   include JSONAPI::Serializer
-  attributes :title, :class_list
+  attributes :title
   attribute :items do |object|
-    ItemSerializer.new(object.items).serializable_hash 
+    ItemSerializer.new(object.items).serializable_hash
   end
-
 end
