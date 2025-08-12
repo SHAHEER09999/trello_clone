@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "dashboard", to: "dashboard#index"
   resources :boards do
-    resources :lists
+    resources :lists, except: :show
   end
 
   namespace :api do
