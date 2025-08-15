@@ -6,6 +6,24 @@ export default class extends Controller {
     HEADERS =  { 'ACCEPT': 'application/json'};
     BackgroundColor = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-500', 'bg-slate-500'];
    
+    getHeaderTitles() {
+        return Array.from(document.getElementsByClassName('kanban-title-board'));
+    }
+
+    cursorifyHeaderTitles() {
+        this.getHeaderTitles().forEach((headerTitle) => {
+            headerTitle.classList.add('cursor-pointer');
+        });
+    }
+
+    addLinkToHeaderTitles(boards) {
+        this.getHeaderTitles().forEach((headerTitle , index) =>{
+            headerTitle.addEventListener('click' ,() => {
+                Turbo.visit(`${this.element.dataset.boardListsUrl}/${boards[index].id}/edit`);
+            })
+        })
+    }
+
     buildItems(itemsData) {
         return map(itemsData, (item) => {
             return {
@@ -17,7 +35,6 @@ export default class extends Controller {
     }
     buildBoards(boardsData) {
         return map(boardsData['data'], (board) => {
-            console.log('Board', board);
             return {
                 'id': get(board, 'id'),
                 'title': get(board, 'attributes.title'),
@@ -40,16 +57,12 @@ export default class extends Controller {
         })
     }
     connect() {
-        const url = this.element.dataset.apiUrl
-        console.log('Fetching from:', url)
-    
+        const url = this.element.dataset.apiUrl    
         axios.get(url, { headers: this.HEADERS })
           .then((response) => {
-            console.log('API Response:', response)
-            this.buildKanban(this.buildBoards(response.data))
-          })
-          .catch((error) => {
-            console.error('API Fetch Failed:', error)
+            this.buildKanban(this.buildBoards(response.data));
+            this.cursorifyHeaderTitles();
+            this.addLinkToHeaderTitles(this.buildBoards(response.data));
           })
       }
 }
