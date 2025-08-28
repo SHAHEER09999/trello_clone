@@ -6,6 +6,9 @@ export default class extends Controller {
     HEADERS =  { 'ACCEPT': 'application/json'};
     BackgroundColor = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-500', 'bg-slate-500'];
    
+    getHeaders() {
+        return Array.from(document.getElementsByClassName('kanban-board-header'));
+    }
     getHeaderTitles() {
         return Array.from(document.getElementsByClassName('kanban-title-board'));
     }
@@ -21,6 +24,30 @@ export default class extends Controller {
             headerTitle.addEventListener('click' ,() => {
                 Turbo.visit(`${this.element.dataset.boardListsUrl}/${boards[index].id}/edit`);
             })
+        })
+    }
+    
+    buildBoardDeleteButton(boardId) {
+        const button = document.createElement('button');
+        button.classList.add('kanban-title-button');
+        button.classList.add('btn');
+        button.classList.add('btn-default');
+        button.classList.add('mr-1');
+        button.classList.add('btn-xs');
+        button.textContent = 'x';
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('delete board' , boardId);
+            axios.delete(`${this.element.dataset.boardListsUrl}/${boardId}`, { headers: this.HEADERS }).then((_) => {
+                Turbo.visit(window.location.href);
+             })
+        });
+        return button;
+    }
+
+    addHeaderDeleteButton(boards) {
+        this.getHeaders().forEach((header , index) =>{
+            header.appendChild(this.buildBoardDeleteButton(boards[index].id));
         })
     }
 
@@ -45,7 +72,7 @@ export default class extends Controller {
     }
 
     buildClassList(){
-        return `text-white, ${sample(this.BackgroundColor)}`;
+        return `text-white,  ${sample(this.BackgroundColor)}`;
     }
     buildKanban(boards) {
         new jKanban ({
@@ -63,6 +90,7 @@ export default class extends Controller {
             this.buildKanban(this.buildBoards(response.data));
             this.cursorifyHeaderTitles();
             this.addLinkToHeaderTitles(this.buildBoards(response.data));
+            this.addHeaderDeleteButton(this.buildBoards(response.data));
           })
       }
 }
