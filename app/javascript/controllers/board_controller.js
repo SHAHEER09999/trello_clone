@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import axios from 'axios'
-import {get,  map, sample} from 'lodash-es'
+import {get,  head,  map, sample} from 'lodash-es'
 
 export default class extends Controller {
     HEADERS =  { 'ACCEPT': 'application/json'};
@@ -80,7 +80,20 @@ export default class extends Controller {
             boards: boards,     
             itemAddOptions: {
                 enabled: true,                                              // add a button to board for easy item creation                                             // position the button on footer
-            },                                        // json of boards
+            },                  
+            buttonClick: () => {
+                console.log('board click');
+            },                   // callback when any board stop drag
+            dragendBoard: (el) => {
+                axios.put(`${this.element.dataset.apiUrl}/${el.dataset.id}`,
+                {
+                 position: el.dataset.order - 1
+                    
+                },
+                {
+                    headers: this.HEADERS,
+                })
+            },                        // json of boards
         })
     }
     connect() {

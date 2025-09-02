@@ -7,11 +7,8 @@ end
 end
 
 Board.find_each do |board|
-  5.times do |i|
-    list = List.find_or_create_by!(board: board, title: "List #{i + 1}")
-
-    5.times do |j|
-      Item.find_or_create_by!(list: list, title: "Item #{j + 1}")
-    end
+  5.times { |i| List.create(board: board,title: "List #{i+1}",position: i) }
+   board.reload.lists.each do |list|
+    5.times { |i| Item.create(list: list, title: "Item #{i+1}") }
+   end
   end
-end
